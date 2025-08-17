@@ -1,0 +1,42 @@
+from PIL import Image
+import pytesseract
+from langdetect import detect
+from googletrans import Translator
+
+# Path to the Tesseract executable
+pytesseract.pytesseract.tesseract_cmd = r"D:\Tesseract-OCR\tesseract.exe"
+
+def extract_text_from_image(image_path):
+    # Open the image file
+    img = Image.open(image_path)
+    # Use pytesseract to do OCR on the image
+    text = pytesseract.image_to_string(img)
+    return text
+
+def detect_language(text):
+    # Detect the language of the text
+    language = detect(text)
+    return language
+
+def translate_text(text, dest_language):
+    # Initialize the translator
+    translator = Translator()
+    # Translate the text
+    translation = translator.translate(text, dest=dest_language)
+    return translation.text
+
+if __name__ == "__main__":
+    # Path to your image file
+    image_path = r"C:\Users\Dell\OneDrive\Pictures\Screenshots\Screenshot 2024-09-11 223140.png"
+    
+    # Extract text from image
+    extracted_text = extract_text_from_image(image_path)
+    print(f"Extracted Text: {extracted_text}")
+    
+    # Detect the language of the extracted text
+    detected_language = detect_language(extracted_text)
+    print(f"Detected Language: {detected_language}")
+    
+    # Translate the text to the desired language 
+    translated_text = translate_text(extracted_text, 'hi')
+    print(f"Translated Text: {translated_text}")
